@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: "Segoe UI", Arial;
+            margin: 0;
+            padding: 40px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .contact {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-left: 4px solid black;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        p, li {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .stream {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="name">{{ name }}</div>
+        <div class="contact">{{ email }} • {{ phone }}</div>
+        <div class="stream">Stream: {{ stream | capitalize }}</div>
+    </div>
+
+    <div class="section">
+        <div class="title">Summary</div>
+        <p>{{ summary }}</p>
+    </div>
+
+    <div class="section">
+        <div class="title">Skills</div>
+        <ul>
+            {% for s in skills %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="title">Experience</div>
+        <p>{{ experience }}</p>
+    </div>
+
+    <div class="section">
+        <div class="title">Education</div>
+        <p>{{ education }}</p>
+    </div>
+
+    <div class="section">
+        <div class="title">Projects</div>
+        <p>{{ projects }}</p>
+    </div>
+
+    <div class="section">
+        <div class="title">Achievements</div>
+        <p>{{ achievements }}</p>
+    </div>
+
+</div>
+
+</body>
+</html>

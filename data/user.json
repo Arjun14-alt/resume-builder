@@ -1,0 +1,20 @@
+{
+  "name": "Arjun",
+  "email": "arjun@email.com",
+  "phone": "+91XXXXXXXXXX",
+  "summary": "Engineering student passionate about backend systems and AI.",
+  "skills": ["Python", "C++", "SQL", "Machine Learning"],
+  "education": [
+    {
+      "college": "XYZ Engineering College",
+      "degree": "B.Tech CSE",
+      "year": "2023 - 2027"
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Chatbot",
+      "desc": "Built a chatbot using NLP and Flask."
+    }
+  ]
+}

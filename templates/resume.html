@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: #ffffff;
+            color: #1f1f1f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #111;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .name {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid #111;
+            padding-left: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Content styling */
+        p {
+            margin: 5px 0;
+        }
+
+        ul {
+            margin: 5px 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        .box {
+            padding: 10px 0;
+        }
+
+        /* Subtle divider */
+        .divider {
+            border-bottom: 1px solid #eee;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="name">{{ name }}</div>
+        <div class="contact">
+            {{ email }} • {{ phone }}
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="section">
+        <div class="section-title">Summary</div>
+        <p>{{ summary }}</p>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+        <div class="section-title">Skills</div>
+        <ul>
+            {% for skill in skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+        <div class="section-title">Experience</div>
+        <div class="box">
+            <p>{{ experience }}</p>
+        </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+        <div class="section-title">Education</div>
+        <div class="box">
+            <p>{{ education }}</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
