@@ -1,12 +1,8 @@
 from flask import Flask, render_template, request, send_file
-import pdfkit
+from weasyprint import HTML
 import os
 
 app = Flask(__name__)
-
-# Path to wkhtmltopdf (Windows local setup)
-WKHTML_PATH = r"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe"
-config = pdfkit.configuration(wkhtmltopdf=WKHTML_PATH)
 
 
 @app.route("/")
@@ -37,7 +33,7 @@ def generate():
         os.makedirs("output", exist_ok=True)
         output_path = "output/resume.pdf"
 
-        pdfkit.from_string(html, output_path, configuration=config)
+        HTML(string=html).write_pdf(output_path)
 
         return send_file(output_path, as_attachment=True)
 
@@ -45,7 +41,8 @@ def generate():
         return f"Error generating resume: {str(e)}"
 
 
-# 🚀 IMPORTANT FOR RENDER DEPLOYMENT
+# IMPORTANT for Render
 if __name__ == "__main__":
+    import os
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
