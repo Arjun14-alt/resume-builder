@@ -7,13 +7,13 @@
 body {
     font-family: "Segoe UI", Arial, sans-serif;
     margin: 0;
-    padding: 35px;
+    padding: 40px;
     color: #222;
 }
 
 /* CONTAINER */
 .container {
-    max-width: 800px;
+    max-width: 850px;
     margin: auto;
 }
 
@@ -24,18 +24,19 @@ body {
     align-items: center;
     border-bottom: 2px solid #000;
     padding-bottom: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .name {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 .contact {
     font-size: 13px;
     color: #555;
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
 .stream {
@@ -45,8 +46,8 @@ body {
 
 /* PHOTO */
 .photo img {
-    width: 95px;
-    height: 95px;
+    width: 100px;
+    height: 100px;
     object-fit: cover;
     border-radius: 6px;
     border: 1px solid #ccc;
@@ -54,40 +55,39 @@ body {
 
 /* SECTION */
 .section {
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .section-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
     border-left: 4px solid #000;
-    padding-left: 8px;
-    margin-bottom: 6px;
+    padding-left: 10px;
+    margin-bottom: 8px;
 }
 
 /* TEXT */
 p {
     font-size: 13px;
-    line-height: 1.5;
-    margin: 4px 0;
+    line-height: 1.6;
+    margin: 5px 0;
 }
 
 /* LIST */
 ul {
     padding-left: 18px;
-    margin: 4px 0;
 }
 
 li {
     font-size: 13px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 
 /* GRID */
 .grid {
     display: flex;
-    gap: 25px;
+    gap: 30px;
 }
 
 .left {
@@ -108,12 +108,8 @@ li {
     <div class="header">
         <div>
             <div class="name">{{ name }}</div>
-            <div class="contact">
-                {{ email }} • {{ phone }}
-            </div>
-            <div class="stream">
-                {{ stream | capitalize }}
-            </div>
+            <div class="contact">{{ email }} • {{ phone }}</div>
+            <div class="stream">{{ stream | capitalize }}</div>
         </div>
 
         {% if photo %}
@@ -133,7 +129,7 @@ li {
 
     <div class="grid">
 
-        <!-- LEFT COLUMN -->
+        <!-- LEFT SIDE -->
         <div class="left">
 
             {% if experience %}
@@ -152,7 +148,7 @@ li {
 
         </div>
 
-        <!-- RIGHT COLUMN -->
+        <!-- RIGHT SIDE -->
         <div class="right">
 
             {% if skills %}
